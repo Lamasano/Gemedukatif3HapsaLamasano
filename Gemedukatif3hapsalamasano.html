@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif Biologi - Pencemaran Lingkungan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons / Lucide via SVG inline or FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ecoGreen: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                        },
+                        oceanBlue: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        /* Animasi transisi halaman sederhana */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0ea5e9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0284c7;
+        }
+        .nav-btn.active {
+            background-color: #16a34a;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(22, 163, 74, 0.3);
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col">
+
+    <!-- Navbar / Header (Disembunyikan di halaman Beranda agar fokus) -->
+    <header id="main-header" class="hidden sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-emerald-100">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('beranda')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-sky-500 flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid fa-leaf text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-sm sm:text-base text-emerald-800 leading-tight">Pencemaran Lingkungan</h1>
+                    <p class="text-xs text-sky-600 font-medium">Biologi X / Fase E</p>
+                </div>
+            </div>
+
+            <!-- Menu Navigasi Horizontal (Desktop) -->
+            <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                <button onclick="navigateTo('tujuan')" data-page="tujuan" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white transition">Tujuan</button>
+                <button onclick="navigateTo('pemantik')" data-page="pemantik" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white transition">Pemantik</button>
+                <button onclick="navigateTo('materi')" data-page="materi" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white transition">Materi</button>
+                <button onclick="navigateTo('aktivitas')" data-page="aktivitas" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white transition">Aktivitas</button>
+                <button onclick="navigateTo('evaluasi')" data-page="evaluasi" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white transition">Evaluasi</button>
+                <button onclick="navigateTo('penutup')" data-page="penutup" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white transition">Penutup</button>
+            </nav>
+
+            <!-- Tombol Menu Mobile -->
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-3 shadow-lg">
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="navigateTo('beranda')" class="text-left px-3 py-2 rounded-lg text-sm font-medium bg-slate-50 text-slate-700 hover:bg-emerald-50"><i class="fa-solid fa-home mr-2 text-emerald-600"></i>Beranda</button>
+                <button onclick="navigateTo('tujuan')" class="text-left px-3 py-2 rounded-lg text-sm font-medium bg-slate-50 text-slate-700 hover:bg-emerald-50"><i class="fa-solid fa-bullseye mr-2 text-emerald-600"></i>Tujuan</button>
+                <button onclick="navigateTo('pemantik')" class="text-left px-3 py-2 rounded-lg text-sm font-medium bg-slate-50 text-slate-700 hover:bg-emerald-50"><i class="fa-solid fa-lightbulb mr-2 text-sky-500"></i>Pemantik</button>
+                <button onclick="navigateTo('materi')" class="text-left px-3 py-2 rounded-lg text-sm font-medium bg-slate-50 text-slate-700 hover:bg-emerald-50"><i class="fa-solid fa-book-open mr-2 text-emerald-600"></i>Materi</button>
+                <button onclick="navigateTo('aktivitas')" class="text-left px-3 py-2 rounded-lg text-sm font-medium bg-slate-50 text-slate-700 hover:bg-emerald-50"><i class="fa-solid fa-gamepad mr-2 text-sky-500"></i>Aktivitas</button>
+                <button onclick="navigateTo('evaluasi')" class="text-left px-3 py-2 rounded-lg text-sm font-medium bg-slate-50 text-slate-700 hover:bg-emerald-50"><i class="fa-solid fa-clipboard-check mr-2 text-emerald-600"></i>Evaluasi</button>
+                <button onclick="navigateTo('penutup')" class="col-span-2 text-left px-3 py-2 rounded-lg text-sm font-medium bg-slate-50 text-slate-700 hover:bg-emerald-50"><i class="fa-solid fa-award mr-2 text-sky-500"></i>Penutup</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-10">
+
+        <!-- ================= 1. HALAMAN BERANDA ================= -->
+        <section id="page-beranda" class="page-section fade-in">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-emerald-100">
+                <div class="grid md:grid-cols-12 items-center">
+                    <!-- Konten Kiri -->
+                    <div class="md:col-span-7 p-8 sm:p-12 text-center md:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-6">
+                            <i class="fa-solid fa-school"></i> SMA Negeri 29 Maluku Tengah
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-bold text-sky-600 tracking-wide mb-2">
+                            MEDIA PEMBELAJARAN INTERAKTIF BIOLOGI
+                        </h2>
+                        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-800 leading-tight mb-4">
+                            PENCEMARAN <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-sky-600">LINGKUNGAN</span>
+                        </h1>
+                        <p class="text-slate-600 font-medium text-base sm:text-lg mb-8">
+                            Kelas X Fase E &bull; Mata Pelajaran Biologi
+                        </p>
+                        <button onclick="navigateTo('tujuan')" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-sky-600 text-white font-bold text-lg shadow-lg shadow-emerald-200 hover:scale-105 active:scale-95 transition-transform">
+                            <span>MULAI BELAJAR</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <!-- Ilustrasi Kanan (SVG Lingkungan) -->
+                    <div class="md:col-span-5 bg-gradient-to-br from-emerald-500 via-teal-500 to-sky-600 p-8 flex items-center justify-center h-full min-h-[280px]">
+                        <svg viewBox="0 0 240 240" class="w-full max-w-[260px] drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Bola Bumi -->
+                            <circle cx="120" cy="120" r="85" fill="#e0f2fe" stroke="#ffffff" stroke-width="6"/>
+                            <!-- Benua / Hijau -->
+                            <path d="M60 110 Q80 70 115 80 T160 70 Q180 95 165 130 T110 155 Q75 160 60 110Z" fill="#22c55e" opacity="0.9"/>
+                            <path d="M90 165 Q120 155 150 175 Q130 195 95 190Z" fill="#16a34a" opacity="0.85"/>
+                            <!-- Awan Putih -->
+                            <path d="M55 75 Q65 60 85 65 Q95 50 115 60 Q125 65 120 78 Z" fill="#ffffff" opacity="0.95"/>
+                            <path d="M135 145 Q145 132 162 136 Q172 125 186 134 Q195 140 190 150 Z" fill="#ffffff" opacity="0.9"/>
+                            <!-- Daun Tumbuh -->
+                            <path d="M120 35 C120 10 155 10 155 35 C155 55 120 55 120 35Z" fill="#4ade80"/>
+                            <path d="M120 35 C120 15 90 15 90 35 C90 50 120 50 120 35Z" fill="#16a34a"/>
+                            <!-- Ombak Air -->
+                            <path d="M65 140 Q80 132 95 140 T125 140 T155 140" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center text-xs text-slate-500 mt-6">
+                Gunakan aplikasi ini secara mandiri di HP, tablet, atau laptop Anda.
+            </p>
+        </section>
+
+        <!-- ================= 2. HALAMAN TUJUAN PEMBELAJARAN ================= -->
+        <section id="page-tujuan" class="page-section hidden fade-in">
+            <div class="bg-white rounded-3xl shadow-lg p-6 sm:p-10 border border-emerald-100">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Tujuan Pembelajaran</h2>
+                        <p class="text-sm text-slate-500">Fokus utama yang akan kita capai bersama hari ini</p>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 mb-6 text-base leading-relaxed">
+                    Setelah mempelajari media pembelajaran interaktif ini, kamu diharapkan mampu:
+                </p>
+
+                <div class="grid sm:grid-cols-2 gap-6 mb-8">
+                    <!-- Tujuan 1 -->
+                    <div class="bg-gradient-to-br from-emerald-50 to-white p-6 rounded-2xl border-2 border-emerald-200 hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-xl mb-4 shadow-sm">
+                            1
+                        </div>
+                        <h3 class="text-lg font-bold text-emerald-900 mb-2">Mengidentifikasi Macam-Macam Pencemaran</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Peserta didik mampu mengenali dan membedakan <strong>pencemaran air, udara, tanah, dan suara</strong> yang terjadi di lingkungan sekitar.
+                        </p>
+                    </div>
+
+                    <!-- Tujuan 2 -->
+                    <div class="bg-gradient-to-br from-sky-50 to-white p-6 rounded-2xl border-2 border-sky-200 hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold text-xl mb-4 shadow-sm">
+                            2
+                        </div>
+                        <h3 class="text-lg font-bold text-sky-900 mb-2">Menentukan Upaya Penanggulangan</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Peserta didik mampu menentukan langkah atau <strong>upaya penanggulangan yang tepat</strong> sesuai dengan jenis pencemaran lingkungan yang ditemukan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Navigasi Bawah -->
+                <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button onclick="navigateTo('beranda')" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200 transition text-sm">
+                        <i class="fa-solid fa-arrow-left mr-2"></i>Beranda
+                    </button>
+                    <button onclick="navigateTo('pemantik')" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition text-sm shadow-md">
+                        Lanjut: Pemantik <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3. HALAMAN PEMAHAMAN BERMAKNA & PEMANTIK ================= -->
+        <section id="page-pemantik" class="page-section hidden fade-in">
+            <div class="bg-white rounded-3xl shadow-lg p-6 sm:p-10 border border-sky-100">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Pemahaman Bermakna & Pemantik</h2>
+                        <p class="text-sm text-slate-500">Mari renungkan kondisi lingkungan di sekitar kita</p>
+                    </div>
+                </div>
+
+                <!-- Pemahaman Bermakna -->
+                <div class="bg-gradient-to-r from-emerald-600 to-sky-600 rounded-2xl p-6 sm:p-8 text-white mb-8 shadow-md">
+                    <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+                        <i class="fa-solid fa-star mr-1"></i> Pemahaman Bermakna
+                    </span>
+                    <p class="text-lg sm:text-xl font-medium leading-relaxed">
+                        "Pencemaran lingkungan dapat terjadi di sekitar kehidupan manusia dan perlu dikenali agar dapat ditentukan upaya penanggulangannya."
+                    </p>
+                </div>
+
+                <!-- Ilustrasi & Pertanyaan Pemantik -->
+                <div class="grid md:grid-cols-12 gap-6 items-center mb-8">
+                    <div class="md:col-span-5 bg-sky-50 rounded-2xl p-6 flex flex-col items-center justify-center border border-sky-100">
+                        <!-- Ilustrasi SVG Pengamatan Lingkungan -->
+                        <svg viewBox="0 0 220 180" class="w-full max-w-[220px]" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="10" width="200" height="160" rx="16" fill="#e0f2fe"/>
+                            <!-- Pabrik / Asap -->
+                            <rect x="30" y="95" width="40" height="50" fill="#64748b" rx="2"/>
+                            <rect x="38" y="65" width="12" height="30" fill="#475569"/>
+                            <circle cx="44" cy="52" r="10" fill="#94a3b8" opacity="0.7"/>
+                            <circle cx="58" cy="40" r="13" fill="#cbd5e1" opacity="0.7"/>
+                            <!-- Pohon Hijau -->
+                            <rect x="158" y="110" width="10" height="35" fill="#78350f"/>
+                            <circle cx="163" cy="95" r="24" fill="#22c55e"/>
+                            <!-- Sungai -->
+                            <path d="M10 145 Q60 135 110 145 T210 145 L210 170 L10 170 Z" fill="#0ea5e9"/>
+                            <!-- Kaca Pembesar -->
+                            <circle cx="110" cy="95" r="28" fill="#ffffff" fill-opacity="0.4" stroke="#0284c7" stroke-width="5"/>
+                            <line x1="130" y1="115" x2="148" y2="133" stroke="#0369a1" stroke-width="6" stroke-linecap="round"/>
+                        </svg>
+                        <p class="text-xs text-sky-700 font-medium text-center mt-3">Mengamati kondisi lingkungan sekitar</p>
+                    </div>
+
+                    <div class="md:col-span-7 space-y-4">
+                        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-question text-sky-600"></i> Pertanyaan Pemantik
+                        </h3>
+                        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <span class="font-bold text-emerald-700 text-sm block mb-1">Pertanyaan 1:</span>
+                            <p class="text-slate-700 font-medium">Apa saja macam-macam pencemaran lingkungan yang dapat kita temukan dalam kehidupan sehari-hari?</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-sky-50 border border-sky-200">
+                            <span class="font-bold text-sky-700 text-sm block mb-1">Pertanyaan 2:</span>
+                            <p class="text-slate-700 font-medium">Bagaimana cara menentukan upaya yang tepat untuk menanggulangi pencemaran lingkungan?</p>
+                        </div>
+                        <p class="text-xs text-slate-500 italic">
+                            Pikirkan sejenak jawabanmu sebelum masuk ke halaman Materi Pembelajaran!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Navigasi Bawah -->
+                <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button onclick="navigateTo('tujuan')" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200 transition text-sm">
+                        <i class="fa-solid fa-arrow-left mr-2"></i>Tujuan
+                    </button>
+                    <button onclick="navigateTo('materi')" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition text-sm shadow-md">
+                        Lanjut: Materi <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 4. HALAMAN MATERI PEMBELAJARAN ================= -->
+        <section id="page-materi" class="page-section hidden fade-in">
+            <div class="bg-white rounded-3xl shadow-lg p-6 sm:p-10 border border-emerald-100">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Materi Pembelajaran</h2>
+                        <p class="text-sm text-slate-500">Pelajari macam-macam pencemaran dan upaya penanggulangannya</p>
+                    </div>
+                </div>
+
+                <!-- Tab Switcher Utama Materi -->
+                <div class="flex p-1.5 bg-slate-100 rounded-2xl mb-6">
+                    <button id="tab-macam" onclick="switchMateriTab('macam')" class="flex-1 py-3 px-4 rounded-xl text-sm font-bold transition bg-white text-emerald-700 shadow-sm">
+                        <i class="fa-solid fa-magnifying-glass mr-2"></i>A. Macam-Macam Pencemaran
+                    </button>
+                    <button id="tab-upaya" onclick="switchMateriTab('upaya')" class="flex-1 py-3 px-4 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-800">
+                        <i class="fa-solid fa-shield-halved mr-2"></i>B. Upaya Penanggulangan
+                    </button>
+                </div>
+
+                <!-- KONTEN TAB A: MACAM-MACAM PENCEMARAN -->
+                <div id="content-macam" class="grid sm:grid-cols-2 gap-6 mb-8">
+                    <!-- 1. Pencemaran Air -->
+                    <div class="rounded-2xl border border-sky-200 bg-sky-50/50 overflow-hidden flex flex-col">
+                        <div class="bg-sky-600 p-4 text-white flex items-center justify-between">
+                            <h3 class="font-bold text-lg">1. Pencemaran Air</h3>
+                            <i class="fa-solid fa-water text-2xl opacity-80"></i>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col">
+                            <!-- Ilustrasi SVG Air -->
+                            <div class="bg-white rounded-xl p-3 mb-4 border border-sky-100 flex justify-center">
+                                <svg viewBox="0 0 200 100" class="w-full h-24">
+                                    <rect width="200" height="100" rx="8" fill="#e0f2fe"/>
+                                    <path d="M0 60 Q50 50 100 60 T200 60 L200 100 L0 100 Z" fill="#0284c7"/>
+                                    <path d="M0 72 Q50 62 100 72 T200 72 L200 100 L0 100 Z" fill="#0369a1" opacity="0.7"/>
+                                    <!-- Sampah Botol & Limbah -->
+                                    <rect x="45" y="52" width="22" height="10" rx="3" fill="#ef4444" transform="rotate(-15 45 52)"/>
+                                    <rect x="115" y="55" width="18" height="14" rx="2" fill="#f59e0b" transform="rotate(10 115 55)"/>
+                                    <circle cx="155" cy="58" r="7" fill="#475569"/>
+                                </svg>
+                            </div>
+                            <p class="text-sm text-slate-700 mb-3">
+                                <strong>Pengertian:</strong> Masuknya bahan pencemar (seperti limbah cair, sampah, atau zat kimia) ke dalam perairan sehingga kualitas air menurun.
+                            </p>
+                            <div class="mt-auto bg-white p-3 rounded-xl border border-sky-100 text-xs text-slate-600">
+                                <strong class="text-sky-700"><i class="fa-solid fa-circle-info mr-1"></i>Contoh Kejadian:</strong> Pembuangan sampah plastik dan limbah detergen rumah tangga langsung ke sungai atau laut.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Pencemaran Udara -->
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden flex flex-col">
+                        <div class="bg-slate-600 p-4 text-white flex items-center justify-between">
+                            <h3 class="font-bold text-lg">2. Pencemaran Udara</h3>
+                            <i class="fa-solid fa-smog text-2xl opacity-80"></i>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col">
+                            <!-- Ilustrasi SVG Udara -->
+                            <div class="bg-white rounded-xl p-3 mb-4 border border-slate-200 flex justify-center">
+                                <svg viewBox="0 0 200 100" class="w-full h-24">
+                                    <rect width="200" height="100" rx="8" fill="#f1f5f9"/>
+                                    <!-- Cerobong -->
+                                    <rect x="40" y="55" width="35" height="45" fill="#475569"/>
+                                    <rect x="48" y="30" width="14" height="25" fill="#334155"/>
+                                    <!-- Asap -->
+                                    <circle cx="55" cy="22" r="10" fill="#94a3b8"/>
+                                    <circle cx="72" cy="18" r="13" fill="#cbd5e1"/>
+                                    <circle cx="95" cy="20" r="11" fill="#94a3b8" opacity="0.8"/>
+                                    <!-- Mobil -->
+                                    <rect x="120" y="70" width="55" height="20" rx="5" fill="#ef4444"/>
+                                    <circle cx="132" cy="90" r="6" fill="#1e293b"/>
+                                    <circle cx="163" cy="90" r="6" fill="#1e293b"/>
+                                    <circle cx="182" cy="80" r="6" fill="#64748b" opacity="0.7"/>
+                                </svg>
+                            </div>
+                            <p class="text-sm text-slate-700 mb-3">
+                                <strong>Pengertian:</strong> Masuknya zat berbahaya berupa gas, debu, atau asap ke udara sehingga udara menjadi kotor dan tidak sehat.
+                            </p>
+                            <div class="mt-auto bg-white p-3 rounded-xl border border-slate-200 text-xs text-slate-600">
+                                <strong class="text-slate-700"><i class="fa-solid fa-circle-info mr-1"></i>Contoh Kejadian:</strong> Asap kendaraan bermotor, asap cerobong pabrik, dan asap hasil pembakaran sampah di udara terbuka.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Pencemaran Tanah -->
+                    <div class="rounded-2xl border border-amber-200 bg-amber-50/50 overflow-hidden flex flex-col">
+                        <div class="bg-amber-600 p-4 text-white flex items-center justify-between">
+                            <h3 class="font-bold text-lg">3. Pencemaran Tanah</h3>
+                            <i class="fa-solid fa-mound text-2xl opacity-80"></i>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col">
+                            <!-- Ilustrasi SVG Tanah -->
+                            <div class="bg-white rounded-xl p-3 mb-4 border border-amber-100 flex justify-center">
+                                <svg viewBox="0 0 200 100" class="w-full h-24">
+                                    <rect width="200" height="100" rx="8" fill="#fef3c7"/>
+                                    <rect x="0" y="65" width="200" height="35" fill="#92400e"/>
+                                    <rect x="0" y="60" width="200" height="10" fill="#78350f"/>
+                                    <!-- Tumpukan Sampah -->
+                                    <polygon points="40,65 75,35 110,65" fill="#64748b"/>
+                                    <rect x="120" y="45" width="22" height="20" fill="#ef4444" rx="2"/>
+                                    <circle cx="155" cy="57" r="9" fill="#0ea5e9"/>
+                                    <rect x="65" y="48" width="16" height="10" fill="#facc15" transform="rotate(20 65 48)"/>
+                                </svg>
+                            </div>
+                            <p class="text-sm text-slate-700 mb-3">
+                                <strong>Pengertian:</strong> Masuknya bahan kimia atau sampah yang sulit terurai ke dalam tanah sehingga kesuburan tanah terganggu.
+                            </p>
+                            <div class="mt-auto bg-white p-3 rounded-xl border border-amber-100 text-xs text-slate-600">
+                                <strong class="text-amber-700"><i class="fa-solid fa-circle-info mr-1"></i>Contoh Kejadian:</strong> Penumpukan sampah plastik sembarangan di lahan kosong dan penggunaan pestisida kimia berlebihan.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Pencemaran Suara -->
+                    <div class="rounded-2xl border border-emerald-200 bg-emerald-50/50 overflow-hidden flex flex-col">
+                        <div class="bg-emerald-600 p-4 text-white flex items-center justify-between">
+                            <h3 class="font-bold text-lg">4. Pencemaran Suara</h3>
+                            <i class="fa-solid fa-volume-high text-2xl opacity-80"></i>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col">
+                            <!-- Ilustrasi SVG Suara -->
+                            <div class="bg-white rounded-xl p-3 mb-4 border border-emerald-100 flex justify-center">
+                                <svg viewBox="0 0 200 100" class="w-full h-24">
+                                    <rect width="200" height="100" rx="8" fill="#ecfdf5"/>
+                                    <!-- Speaker -->
+                                    <polygon points="55,40 80,40 105,20 105,80 80,60 55,60" fill="#059669"/>
+                                    <!-- Gelombang Suara -->
+                                    <path d="M120 35 Q135 50 120 65" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+                                    <path d="M135 25 Q158 50 135 75" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>
+                                    <path d="M150 15 Q182 50 150 85" fill="none" stroke="#eab308" stroke-width="4" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <p class="text-sm text-slate-700 mb-3">
+                                <strong>Pengertian:</strong> Munculnya suara bising yang berlebihan di lingkungan sehingga mengganggu kenyamanan dan pendengaran.
+                            </p>
+                            <div class="mt-auto bg-white p-3 rounded-xl border border-emerald-100 text-xs text-slate-600">
+                                <strong class="text-emerald-700"><i class="fa-solid fa-circle-info mr-1"></i>Contoh Kejadian:</strong> Suara knalpot brong kendaraan, klakson berlebihan di jalan raya, dan suara mesin pabrik yang keras.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KONTEN TAB B: UPAYA PENANGGULANGAN -->
+                <div id="content-upaya" class="hidden grid sm:grid-cols-2 gap-6 mb-8">
+                    <!-- Upaya Air -->
+                    <div class="rounded-2xl border-2 border-sky-200 bg-white p-6 hover:shadow-md transition">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-hand-holding-droplet"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-sky-900">1. Penanggulangan Pencemaran Air</h3>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i><span>Tidak membuang sampah ke sungai, selokan, atau laut.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i><span>Mengolah limbah cair rumah tangga atau industri sebelum dibuang ke perairan.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i><span>Menggunakan detergen atau sabun yang ramah lingkungan.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Upaya Udara -->
+                    <div class="rounded-2xl border-2 border-slate-200 bg-white p-6 hover:shadow-md transition">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-wind"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-slate-800">2. Penanggulangan Pencemaran Udara</h3>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i><span>Mengurangi penggunaan kendaraan pribadi dengan berjalan kaki, bersepeda, atau naik angkutan umum.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i><span>Menanam pohon dan tanaman hijau di sekitar rumah dan sekolah.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i><span>Tidak membakar sampah sembarangan di udara terbuka.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Upaya Tanah -->
+                    <div class="rounded-2xl border-2 border-amber-200 bg-white p-6 hover:shadow-md transition">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-recycle"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-amber-900">3. Penanggulangan Pencemaran Tanah</h3>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i><span>Memilah sampah organik dan anorganik serta membuangnya pada tempatnya.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i><span>Menerapkan prinsip 3R (Reduce, Reuse, Recycle) terutama untuk sampah plastik.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i><span>Mengurangi penggunaan pestisida kimia dan menggantinya dengan pupuk organik.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Upaya Suara -->
+                    <div class="rounded-2xl border-2 border-emerald-200 bg-white p-6 hover:shadow-md transition">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-volume-xmark"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-emerald-900">4. Penanggulangan Pencemaran Suara</h3>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i><span>Menggunakan knalpot standar pada kendaraan bermotor (tidak memakai knalpot brong).</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i><span>Tidak membunyikan klakson secara berlebihan di jalan raya.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i><span>Memasang peredam suara pada ruangan bermesin bising atau menanam pohon peredam suara.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Navigasi Bawah -->
+                <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button onclick="navigateTo('pemantik')" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200 transition text-sm">
+                        <i class="fa-solid fa-arrow-left mr-2"></i>Pemantik
+                    </button>
+                    <button onclick="navigateTo('aktivitas')" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition text-sm shadow-md">
+                        Lanjut: Aktivitas <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 5. HALAMAN AKTIVITAS INTERAKTIF ================= -->
+        <section id="page-aktivitas" class="page-section hidden fade-in">
+            <div class="bg-white rounded-3xl shadow-lg p-6 sm:p-10 border border-sky-100">
+                <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Aktivitas Interaktif</h2>
+                            <p class="text-sm text-slate-500">Amati gambar kondisi lingkungan, lalu pilih jawaban yang tepat!</p>
+                        </div>
+                    </div>
+                    <span id="activity-counter" class="px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-sm">
+                        Kasus 1 / 4
+                    </span>
+                </div>
+
+                <!-- Area Kartu Aktivitas -->
+                <div id="activity-card" class="bg-slate-50 rounded-2xl p-6 border border-slate-200 mb-6">
+                    <!-- Ilustrasi Kasus akan dirender oleh JS -->
+                    <div id="activity-visual" class="bg-white rounded-xl p-4 mb-5 border border-slate-200 flex justify-center items-center min-h-[150px]">
+                    </div>
+                    <h3 id="activity-desc" class="text-base sm:text-lg font-semibold text-slate-800 text-center mb-6"></h3>
+
+                    <!-- Langkah 1: Pilih Jenis Pencemaran -->
+                    <div id="activity-step1">
+                        <p class="text-sm font-bold text-emerald-700 mb-3 text-center">
+                            Langkah 1: Termasuk jenis pencemaran apakah kondisi di atas?
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="activity-options-type"></div>
+                    </div>
+
+                    <!-- Langkah 2: Pilih Upaya Penanggulangan -->
+                    <div id="activity-step2" class="hidden mt-6 pt-6 border-t border-slate-200">
+                        <p class="text-sm font-bold text-sky-700 mb-3 text-center">
+                            Langkah 2: Tentukan upaya penanggulangan yang paling tepat!
+                        </p>
+                        <div class="grid gap-3" id="activity-options-solution"></div>
+                    </div>
+
+                    <!-- Umpan Balik Langsung -->
+                    <div id="activity-feedback" class="hidden mt-5 p-4 rounded-xl text-sm font-medium text-center"></div>
+
+                    <!-- Tombol Kasus Berikutnya -->
+                    <div class="mt-6 text-center">
+                        <button id="activity-next-btn" onclick="nextActivity()" class="hidden px-6 py-2.5 rounded-xl bg-sky-600 text-white font-bold hover:bg-sky-700 transition shadow-md">
+                            Kasus Berikutnya <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Navigasi Bawah -->
+                <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button onclick="navigateTo('materi')" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200 transition text-sm">
+                        <i class="fa-solid fa-arrow-left mr-2"></i>Materi
+                    </button>
+                    <button onclick="navigateTo('evaluasi')" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition text-sm shadow-md">
+                        Lanjut: Evaluasi <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 6. HALAMAN EVALUASI (10 SOAL PG) ================= -->
+        <section id="page-evaluasi" class="page-section hidden fade-in">
+            <div class="bg-white rounded-3xl shadow-lg p-6 sm:p-10 border border-emerald-100">
+                <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Evaluasi Mandiri</h2>
+                            <p class="text-sm text-slate-500">10 Soal Pilihan Ganda (No. 1–5 Identifikasi, No. 6–10 Penanggulangan)</p>
+                        </div>
+                    </div>
+                    <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi Kuis
+                    </button>
+                </div>
+
+                <!-- Container Soal -->
+                <div id="quiz-container" class="space-y-6 mb-8"></div>
+
+                <!-- Hasil Skor Akhir -->
+                <div id="quiz-result" class="hidden bg-gradient-to-br from-emerald-50 to-sky-50 rounded-2xl p-8 border-2 border-emerald-200 text-center mb-8">
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Skor Akhir Kamu</h3>
+                    <div id="quiz-score" class="text-6xl font-extrabold text-emerald-600 mb-3">0</div>
+                    <p id="quiz-message" class="text-slate-700 font-medium mb-5"></p>
+                    <button onclick="resetQuiz()" class="px-6 py-2.5 rounded-xl bg-sky-600 text-white font-bold hover:bg-sky-700 transition shadow-md">
+                        <i class="fa-solid fa-rotate-right mr-2"></i> Kerjakan Ulang
+                    </button>
+                </div>
+
+                <!-- Navigasi Bawah -->
+                <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button onclick="navigateTo('aktivitas')" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200 transition text-sm">
+                        <i class="fa-solid fa-arrow-left mr-2"></i>Aktivitas
+                    </button>
+                    <button onclick="navigateTo('penutup')" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition text-sm shadow-md">
+                        Lanjut: Penutup <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 7. HALAMAN PENUTUP ================= -->
+        <section id="page-penutup" class="page-section hidden fade-in">
+            <div class="bg-white rounded-3xl shadow-lg p-8 sm:p-12 border border-emerald-100 text-center">
+                <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-emerald-500 to-sky-500 text-white flex items-center justify-center text-4xl shadow-lg mb-6">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-800 mb-3">
+                    Selamat! Kamu Telah Menyelesaikan Pembelajaran
+                </h2>
+                <p class="text-sky-600 font-semibold text-base sm:text-lg mb-6">
+                    SMA Negeri 29 Maluku Tengah &bull; Biologi Kelas X Fase E
+                </p>
+
+                <!-- Pesan Motivasi -->
+                <div class="max-w-2xl mx-auto bg-gradient-to-r from-emerald-50 to-sky-50 border border-emerald-200 rounded-2xl p-6 mb-8">
+                    <h3 class="font-bold text-emerald-800 text-lg mb-2">Pesan Motivasi</h3>
+                    <p class="text-slate-700 leading-relaxed">
+                        "Lingkungan yang bersih dan sehat dimulai dari kepedulian kita sendiri. Teruslah belajar, peka terhadap kondisi sekitar, dan jadilah generasi muda yang aktif menjaga kelestarian lingkungan!"
+                    </p>
+                </div>
+
+                <!-- Ringkasan Fokus Pembelajaran -->
+                <div class="max-w-2xl mx-auto bg-slate-50 rounded-2xl p-6 border border-slate-200 text-left mb-8">
+                    <h4 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-emerald-600"></i> Ringkasan Pembelajaran
+                    </h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                        Pembelajaran kita kali ini berfokus pada dua hal utama:
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-700">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+                            <span><strong>Identifikasi macam-macam pencemaran lingkungan</strong>, yaitu pencemaran air, pencemaran udara, pencemaran tanah, dan pencemaran suara.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-sky-500 mt-1"></i>
+                            <span><strong>Penentuan upaya penanggulangan pencemaran lingkungan</strong> yang tepat dan nyata sesuai dengan masing-masing jenis pencemarannya.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="navigateTo('beranda')" class="px-7 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-sky-600 text-white font-bold hover:scale-105 transition shadow-md">
+                        <i class="fa-solid fa-home mr-2"></i>Kembali ke Beranda
+                    </button>
+                    <button onclick="navigateTo('evaluasi')" class="px-6 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold hover:bg-slate-200 transition">
+                        <i class="fa-solid fa-clipboard-check mr-2"></i>Lihat Evaluasi
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-5xl mx-auto px-4 text-center text-xs text-slate-500">
+            &copy; 2026 Media Pembelajaran Interaktif Biologi &bull; SMA Negeri 29 Maluku Tengah
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // --- 1. Navigasi Halaman ---
+        function navigateTo(pageId) {
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            // Tampilkan halaman target
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Atur visibilitas header (sembunyikan di beranda)
+            const header = document.getElementById('main-header');
+            if (pageId === 'beranda') {
+                header.classList.add('hidden');
+            } else {
+                header.classList.remove('hidden');
+            }
+
+            // Update tombol aktif di navbar desktop
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.page === pageId) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Tutup menu mobile jika terbuka
+            document.getElementById('mobile-menu').classList.add('hidden');
+
+            // Scroll ke atas
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- 2. Tab Switcher Materi ---
+        function switchMateriTab(tab) {
+            const tabMacam = document.getElementById('tab-macam');
+            const tabUpaya = document.getElementById('tab-upaya');
+            const contentMacam = document.getElementById('content-macam');
+            const contentUpaya = document.getElementById('content-upaya');
+
+            if (tab === 'macam') {
+                tabMacam.className = 'flex-1 py-3 px-4 rounded-xl text-sm font-bold transition bg-white text-emerald-700 shadow-sm';
+                tabUpaya.className = 'flex-1 py-3 px-4 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-800';
+                contentMacam.classList.remove('hidden');
+                contentUpaya.classList.add('hidden');
+            } else {
+                tabUpaya.className = 'flex-1 py-3 px-4 rounded-xl text-sm font-bold transition bg-white text-sky-700 shadow-sm';
+                tabMacam.className = 'flex-1 py-3 px-4 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-800';
+                contentUpaya.classList.remove('hidden');
+                contentMacam.classList.add('hidden');
+            }
+        }
+
+        // --- 3. Data & Logika Aktivitas Interaktif ---
+        const activities = [
+            {
+                svg: `<svg viewBox="0 0 220 110" class="w-56 h-28">
+                        <rect width="220" height="110" rx="10" fill="#e0f2fe"/>
+                        <path d="M0 60 Q55 50 110 60 T220 60 L220 110 L0 110 Z" fill="#0284c7"/>
+                        <rect x="40" y="50" width="28" height="14" rx="4" fill="#ef4444" transform="rotate(-12 40 50)"/>
+                        <rect x="115" y="58" width="22" height="16" rx="3" fill="#facc15" transform="rotate(15 115 58)"/>
+                        <circle cx="170" cy="65" r="8" fill="#475569"/>
+                      </svg>`,
+                desc: "Aliran sungai di dekat pemukiman terlihat dipenuhi sampah plastik dan busa detergen.",
+                correctType: "Pencemaran Air",
+                solutions: [
+                    "Tidak membuang sampah ke sungai dan mengolah limbah cair sebelum dibuang.",
+                    "Mengurangi pemakaian knalpot brong pada kendaraan bermotor.",
+                    "Memasang peredam suara di dalam ruangan."
+                ],
+                correctSolutionIndex: 0
+            },
+            {
+                svg: `<svg viewBox="0 0 220 110" class="w-56 h-28">
+                        <rect width="220" height="110" rx="10" fill="#f1f5f9"/>
+                        <rect x="35" y="55" width="40" height="55" fill="#475569"/>
+                        <rect x="45" y="25" width="16" height="30" fill="#334155"/>
+                        <circle cx="55" cy="18" r="12" fill="#94a3b8"/>
+                        <circle cx="78" cy="15" r="15" fill="#cbd5e1"/>
+                        <rect x="130" y="70" width="60" height="24" rx="6" fill="#ef4444"/>
+                        <circle cx="145" cy="95" r="7" fill="#1e293b"/>
+                        <circle cx="175" cy="95" r="7" fill="#1e293b"/>
+                      </svg>`,
+                desc: "Asap tebal keluar dari cerobong pabrik dan knalpot kendaraan bermotor di jalan raya.",
+                correctType: "Pencemaran Udara",
+                solutions: [
+                    "Memilah sampah organik dan anorganik di rumah.",
+                    "Menanam pohon hijau dan menggunakan angkutan umum atau bersepeda.",
+                    "Menggunakan detergen ramah lingkungan saat mencuci."
+                ],
+                correctSolutionIndex: 1
+            },
+            {
+                svg: `<svg viewBox="0 0 220 110" class="w-56 h-28">
+                        <rect width="220" height="110" rx="10" fill="#fef3c7"/>
+                        <rect x="0" y="75" width="220" height="35" fill="#92400e"/>
+                        <polygon points="45,75 85,35 125,75" fill="#64748b"/>
+                        <rect x="135" y="52" width="26" height="23" fill="#ef4444" rx="3"/>
+                        <circle cx="175" cy="66" r="10" fill="#0ea5e9"/>
+                      </svg>`,
+                desc: "Lahan kosong dipenuhi tumpukan sampah plastik dan bahan kimia yang sulit terurai.",
+                correctType: "Pencemaran Tanah",
+                solutions: [
+                    "Tidak membunyikan klakson berlebihan di jalan.",
+                    "Menghindari pembakaran sampah di udara terbuka.",
+                    "Menerapkan prinsip 3R (Reduce, Reuse, Recycle) dan membuang sampah pada tempatnya."
+                ],
+                correctSolutionIndex: 2
+            },
+            {
+                svg: `<svg viewBox="0 0 220 110" class="w-56 h-28">
+                        <rect width="220" height="110" rx="10" fill="#ecfdf5"/>
+                        <polygon points="60,42 85,42 110,22 110,88 85,68 60,68" fill="#059669"/>
+                        <path d="M128 38 Q144 55 128 72" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M144 26 Q168 55 144 84" fill="none" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+                      </svg>`,
+                desc: "Suara bising yang sangat keras terdengar terus-menerus dari knalpot brong dan klakson kendaraan.",
+                correctType: "Pencemaran Suara",
+                solutions: [
+                    "Menggunakan knalpot standar dan tidak membunyikan klakson secara berlebihan.",
+                    "Mengurangi penggunaan pestisida kimia di kebun.",
+                    "Mengolah limbah cair sebelum dibuang ke sungai."
+                ],
+                correctSolutionIndex: 0
+            }
+        ];
+
+        const pollutionTypes = ["Pencemaran Air", "Pencemaran Udara", "Pencemaran Tanah", "Pencemaran Suara"];
+        let currentActivityIndex = 0;
+
+        function loadActivity() {
+            const act = activities[currentActivityIndex];
+            document.getElementById('activity-counter').textContent = `Kasus ${currentActivityIndex + 1} / ${activities.length}`;
+            document.getElementById('activity-visual').innerHTML = act.svg;
+            document.getElementById('activity-desc').textContent = act.desc;
+
+            // Reset UI
+            document.getElementById('activity-step1').classList.remove('hidden');
+            document.getElementById('activity-step2').classList.add('hidden');
+            document.getElementById('activity-feedback').classList.add('hidden');
+            document.getElementById('activity-next-btn').classList.add('hidden');
+
+            // Render tombol langkah 1
+            const typeContainer = document.getElementById('activity-options-type');
+            typeContainer.innerHTML = '';
+            pollutionTypes.forEach(type => {
+                const btn = document.createElement('button');
+                btn.className = 'p-3 rounded-xl bg-white border-2 border-slate-200 font-semibold text-xs sm:text-sm text-slate-700 hover:border-emerald-500 hover:bg-emerald-50 transition';
+                btn.textContent = type;
+                btn.onclick = () => checkActivityType(type, btn);
+                typeContainer.appendChild(btn);
+            });
+        }
+
+        function checkActivityType(selected, btnElement) {
+            const act = activities[currentActivityIndex];
+            const feedback = document.getElementById('activity-feedback');
+            feedback.classList.remove('hidden');
+
+            if (selected === act.correctType) {
+                feedback.className = 'mt-5 p-4 rounded-xl text-sm font-medium text-center bg-emerald-100 text-emerald-800 border border-emerald-300';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-2"></i><strong>Benar!</strong> Kondisi tersebut adalah <strong>${act.correctType}</strong>. Sekarang lanjut ke Langkah 2.`;
+                btnElement.className = 'p-3 rounded-xl bg-emerald-600 border-2 border-emerald-600 font-semibold text-xs sm:text-sm text-white';
+
+                // Nonaktifkan tombol lain di langkah 1
+                document.querySelectorAll('#activity-options-type button').forEach(b => b.disabled = true);
+
+                // Tampilkan langkah 2
+                const step2 = document.getElementById('activity-step2');
+                step2.classList.remove('hidden');
+                const solContainer = document.getElementById('activity-options-solution');
+                solContainer.innerHTML = '';
+                act.solutions.forEach((sol, idx) => {
+                    const sBtn = document.createElement('button');
+                    sBtn.className = 'p-3.5 text-left rounded-xl bg-white border-2 border-slate-200 font-medium text-sm text-slate-700 hover:border-sky-500 hover:bg-sky-50 transition';
+                    sBtn.innerHTML = `<span class="font-bold text-sky-600 mr-2">${String.fromCharCode(65 + idx)}.</span> ${sol}`;
+                    sBtn.onclick = () => checkActivitySolution(idx, sBtn);
+                    solContainer.appendChild(sBtn);
+                });
+            } else {
+                feedback.className = 'mt-5 p-4 rounded-xl text-sm font-medium text-center bg-red-100 text-red-800 border border-red-300';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-2"></i>Belum tepat. Coba amati kembali gambar dan deskripsinya, lalu pilih lagi!`;
+            }
+        }
+
+        function checkActivitySolution(idx, btnElement) {
+            const act = activities[currentActivityIndex];
+            const feedback = document.getElementById('activity-feedback');
+
+            if (idx === act.correctSolutionIndex) {
+                feedback.className = 'mt-5 p-4 rounded-xl text-sm font-medium text-center bg-emerald-100 text-emerald-800 border border-emerald-300';
+                feedback.innerHTML = `<i class="fa-solid fa-award mr-2"></i><strong>Luar Biasa!</strong> Kamu berhasil mengidentifikasi jenis pencemaran dan menentukan upaya penanggulangan yang tepat.`;
+                btnElement.className = 'p-3.5 text-left rounded-xl bg-emerald-600 border-2 border-emerald-600 font-medium text-sm text-white';
+
+                document.querySelectorAll('#activity-options-solution button').forEach(b => b.disabled = true);
+
+                const nextBtn = document.getElementById('activity-next-btn');
+                if (currentActivityIndex < activities.length - 1) {
+                    nextBtn.innerHTML = `Kasus Berikutnya <i class="fa-solid fa-arrow-right ml-2"></i>`;
+                    nextBtn.classList.remove('hidden');
+                } else {
+                    nextBtn.innerHTML = `Selesai! Lanjut ke Evaluasi <i class="fa-solid fa-clipboard-check ml-2"></i>`;
+                    nextBtn.onclick = () => navigateTo('evaluasi');
+                    nextBtn.classList.remove('hidden');
+                }
+            } else {
+                feedback.className = 'mt-5 p-4 rounded-xl text-sm font-medium text-center bg-red-100 text-red-800 border border-red-300';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-2"></i>Upaya tersebut kurang sesuai dengan jenis pencemarannya. Coba pilih jawaban lain!`;
+            }
+        }
+
+        function nextActivity() {
+            if (currentActivityIndex < activities.length - 1) {
+                currentActivityIndex++;
+                loadActivity();
+            }
+        }
+
+        // --- 4. Data & Logika Evaluasi (10 Soal PG) ---
+        const quizQuestions = [
+            // 1-5: Identifikasi macam-macam pencemaran lingkungan
+            {
+                q: "Masuknya limbah detergen dan sampah plastik ke dalam aliran sungai sehingga air menjadi keruh dan berbau disebut...",
+                opts: ["Pencemaran udara", "Pencemaran air", "Pencemaran tanah", "Pencemaran suara"],
+                ans: 1,
+                exp: "Masuknya bahan pencemar (limbah cair, detergen, sampah) ke perairan disebut pencemaran air."
+            },
+            {
+                q: "Asap kendaraan bermotor dan asap hasil pembakaran sampah di udara terbuka merupakan contoh dari...",
+                opts: ["Pencemaran tanah", "Pencemaran air", "Pencemaran udara", "Pencemaran suara"],
+                ans: 2,
+                exp: "Asap dan gas berbahaya yang mengotori udara termasuk pencemaran udara."
+            },
+            {
+                q: "Penumpukan sampah plastik yang sulit terurai di lahan kosong sehingga menurunkan kesuburan lahan termasuk jenis...",
+                opts: ["Pencemaran tanah", "Pencemaran suara", "Pencemaran udara", "Pencemaran air"],
+                ans: 0,
+                exp: "Sampah plastik dan bahan kimia yang merusak kualitas tanah merupakan pencemaran tanah."
+            },
+            {
+                q: "Suara bising yang berasal dari knalpot brong kendaraan dan klakson berlebihan di jalan raya menyebabkan terjadinya...",
+                opts: ["Pencemaran air", "Pencemaran tanah", "Pencemaran udara", "Pencemaran suara"],
+                ans: 3,
+                exp: "Kebisingan berlebihan yang mengganggu kenyamanan pendengaran adalah pencemaran suara."
+            },
+            {
+                q: "Penggunaan pestisida kimia secara berlebihan di area pertanian dapat menyebabkan terjadinya...",
+                opts: ["Pencemaran suara", "Pencemaran udara", "Pencemaran tanah", "Pencemaran cahaya"],
+                ans: 2,
+                exp: "Pestisida kimia yang menumpuk di dalam tanah menyebabkan pencemaran tanah."
+            },
+            // 6-10: Menentukan upaya penanggulangan pencemaran lingkungan
+            {
+                q: "Upaya paling tepat untuk menanggulangi pencemaran air akibat limbah rumah tangga adalah...",
+                opts: [
+                    "Memasang peredam suara di rumah",
+                    "Tidak membuang sampah ke sungai dan menggunakan detergen ramah lingkungan",
+                    "Membakar sampah plastik di belakang rumah",
+                    "Mengurangi penggunaan klakson di jalan raya"
+                ],
+                ans: 1,
+                exp: "Menjaga perairan bebas sampah dan memakai detergen ramah lingkungan langsung mengatasi pencemaran air."
+            },
+            {
+                q: "Untuk mengurangi pencemaran udara di lingkungan sekolah dan tempat tinggal, tindakan nyata yang dapat dilakukan adalah...",
+                opts: [
+                    "Berjalan kaki atau bersepeda serta menanam pohon hijau",
+                    "Membuang limbah cair ke selokan",
+                    "Menggunakan knalpot brong pada sepeda motor",
+                    "Menumpuk sampah di lahan kosong"
+                ],
+                ans: 0,
+                exp: "Mengurangi asap kendaraan dan menanam pohon membantu menjaga udara tetap bersih."
+            },
+            {
+                q: "Penerapan prinsip 3R (Reduce, Reuse, Recycle) pada sampah plastik merupakan upaya penanggulangan untuk...",
+                opts: ["Pencemaran suara", "Pencemaran udara", "Pencemaran tanah", "Pencemaran cahaya"],
+                ans: 2,
+                exp: "Pengelolaan sampah plastik dengan 3R mencegah penumpukan sampah yang mencemari tanah."
+            },
+            {
+                q: "Cara yang tepat untuk menanggulangi pencemaran suara di jalan raya adalah...",
+                opts: [
+                    "Memilih sampah organik dan anorganik",
+                    "Menggunakan knalpot standar dan tidak membunyikan klakson secara berlebihan",
+                    "Mengolah limbah cair sebelum dibuang",
+                    "Menyiram jalan dengan air bersih"
+                ],
+                ans: 1,
+                exp: "Knalpot standar dan bijak menggunakan klakson dapat menurunkan tingkat kebisingan di jalan raya."
+            },
+            {
+                q: "Di sebuah desa ditemukan kebiasaan warga membakar sampah plastik setiap sore. Upaya penanggulangan yang paling tepat adalah...",
+                opts: [
+                    "Meminta warga membuang sampah plastik ke sungai saja",
+                    "Mengajak warga memilah sampah dan mengolahnya dengan prinsip 3R tanpa membakarnya",
+                    "Memasang peredam suara di sekitar tempat sampah",
+                    "Menambahkan pestisida kimia pada tumpukan sampah"
+                ],
+                ans: 1,
+                exp: "Memilah dan mengolah sampah dengan 3R mencegah pencemaran udara akibat asap pembakaran sekaligus mencegah pencemaran tanah."
+            }
+        ];
+
+        let userAnswers = new Array(quizQuestions.length).fill(null);
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizQuestions.forEach((item, qIdx) => {
+                const badgeColor = qIdx < 5 ? 'bg-emerald-100 text-emerald-700' : 'bg-sky-100 text-sky-700';
+                const badgeText = qIdx < 5 ? 'Identifikasi' : 'Penanggulangan';
+
+                const card = document.createElement('div');
+                card.className = 'p-5 rounded-2xl bg-slate-50 border border-slate-200';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="font-bold text-slate-800">Soal ${qIdx + 1}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeColor}">${badgeText}</span>
+                    </div>
+                    <p class="text-slate-800 font-medium mb-4 leading-relaxed">${item.q}</p>
+                    <div class="grid sm:grid-cols-2 gap-2.5" id="q-opts-${qIdx}"></div>
+                    <div id="q-exp-${qIdx}" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-medium"></div>
+                `;
+                container.appendChild(card);
+
+                const optsDiv = card.querySelector(`#q-opts-${qIdx}`);
+                item.opts.forEach((opt, oIdx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'p-3 text-left rounded-xl bg-white border border-slate-200 text-sm text-slate-700 hover:border-emerald-500 hover:bg-emerald-50 transition';
+                    btn.innerHTML = `<span class="font-bold text-emerald-700 mr-2">${String.fromCharCode(65 + oIdx)}.</span> ${opt}`;
+                    btn.onclick = () => selectQuizAnswer(qIdx, oIdx);
+                    optsDiv.appendChild(btn);
+                });
+            });
+        }
+
+        function selectQuizAnswer(qIdx, oIdx) {
+            if (userAnswers[qIdx] !== null) return; // Sudah dijawab
+
+            userAnswers[qIdx] = oIdx;
+            const item = quizQuestions[qIdx];
+            const optsDiv = document.getElementById(`q-opts-${qIdx}`);
+            const buttons = optsDiv.querySelectorAll('button');
+            const expDiv = document.getElementById(`q-exp-${qIdx}`);
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === item.ans) {
+                    btn.className = 'p-3 text-left rounded-xl bg-emerald-600 border border-emerald-600 text-sm text-white font-semibold';
+                } else if (idx === oIdx && oIdx !== item.ans) {
+                    btn.className = 'p-3 text-left rounded-xl bg-red-500 border border-red-500 text-sm text-white font-semibold';
+                } else {
+                    btn.className = 'p-3 text-left rounded-xl bg-slate-100 border border-slate-200 text-sm text-slate-400';
+                }
+            });
+
+            expDiv.classList.remove('hidden');
+            if (oIdx === item.ans) {
+                expDiv.className = 'mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-medium bg-emerald-100 text-emerald-800 border border-emerald-200';
+                expDiv.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i><strong>Benar!</strong> ${item.exp}`;
+            } else {
+                expDiv.className = 'mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-medium bg-red-100 text-red-800 border border-red-200';
+                expDiv.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5"></i><strong>Kurang tepat.</strong> Pembahasan: ${item.exp}`;
+            }
+
+            // Cek apakah semua soal sudah dijawab
+            if (userAnswers.every(a => a !== null)) {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            const correctCount = userAnswers.reduce((acc, ans, idx) => acc + (ans === quizQuestions[idx].ans ? 1 : 0), 0);
+            const score = correctCount * 10;
+
+            const resultBox = document.getElementById('quiz-result');
+            resultBox.classList.remove('hidden');
+            document.getElementById('quiz-score').textContent = score;
+
+            const msgEl = document.getElementById('quiz-message');
+            if (score >= 80) {
+                msgEl.textContent = `Hebat! Kamu menjawab benar ${correctCount} dari 10 soal. Pemahamanmu sangat baik!`;
+            } else if (score >= 60) {
+                msgEl.textContent = `Cukup baik! Kamu menjawab benar ${correctCount} dari 10 soal. Pelajari kembali materi agar makin mantap.`;
+            } else {
+                msgEl.textContent = `Kamu menjawab benar ${correctCount} dari 10 soal. Jangan menyerah, baca kembali materi lalu coba ulangi ya!`;
+            }
+
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetQuiz() {
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            document.getElementById('quiz-result').classList.add('hidden');
+            renderQuiz();
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function() {
+            loadActivity();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
